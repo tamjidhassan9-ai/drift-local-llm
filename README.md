@@ -1,8 +1,31 @@
 # Drift | Position bias in a local language model
 
-Does Qwen2.5-0.5B-Instruct find the right letter more often when the target ID appears at the beginning, middle or end of a table? Does it help to ask the question after the table?
+**Putting the question last helped first-row lookups and hurt middle-row lookups.** Qwen2.5-0.5B-Instruct answered 235 of 288 prompts correctly (81.6%) in this local CPU experiment. The average hides how strongly the result depended on the target's position.
 
-Drift is a small, reproducible CPU experiment. Each of 24 synthetic tables gives rise to 12 matched prompts. They vary the number of rows, the target position and the placement of the question. The target ID and correct letter stay fixed within each group. The [protocol](METHODS.md) explains the controls, reference strategies and statistical analysis.
+![Accuracy before and after moving the question, split by table size and target position](results/accuracy.svg)
+
+[Read the results](results/report.md) · [Study protocol](METHODS.md) · [Raw predictions](results/predictions.jsonl) · [Run settings](results/manifest.json)
+
+## What the model did
+
+Each of 24 synthetic tables gave rise to 12 matched prompts. They varied the number of rows, the target position and the placement of the question. The target ID and correct letter stayed fixed within each group.
+
+- **Five rows.** Moving the question after the table fixed 18 first-row answers and spoiled eight middle-row answers. Last-row answers stayed correct. The net gain was 13.9 percentage points (95% paired bootstrap interval from +5.6 to +20.8).
+- **Twenty-one rows.** The same change fixed 14 first-row answers and spoiled 13 other answers. The net gain was 1.4 points (95% interval from −6.9 to +9.7).
+- **The middle row.** On the larger tables, average accuracy at the two edges was 9.4 points below middle-row accuracy. The interval ran from −19.8 to +1.0 points. This sample offers little evidence for a consistent middle-row penalty.
+
+The model picked a different row's letter in 48 of its 53 errors. The other five completions reached the eight-token limit while writing a sentence. All five occurred with the question after a 21-row table. The strict scoring rule counts these as failures, so format compliance affects the comparison.
+
+## Inspect or reproduce the findings offline
+
+After downloading or cloning the repository, open [`results/explorer.html`](results/explorer.html) locally. Filter 144 pairs by target position, row count or outcome. Each pair shows the original prompts, highlighted target and both raw responses. The viewer works without a server.
+
+To verify the saved predictions and regenerate the figure, tables, explorer and report, use Python 3.12. These two commands need no model download.
+
+```sh
+python -m unittest -v
+python analyze.py results
+```
 
 ## Run the experiment
 
@@ -35,6 +58,8 @@ Reusing the same command resumes from complete saved trials. Use a new `--out` d
 | [run.py](run.py) | Record prompts, answers, token counts and run settings |
 | [analyze.py](analyze.py) | Validate trials, compute paired effects and write the report |
 | [figure.py](figure.py) | Draw a standalone SVG of the measured accuracies |
+| [explorer.html](explorer.html) | Template for the offline comparison viewer |
+| [test_study.py](test_study.py) | Check matched trials, scoring, statistics and reproducibility |
 
 ## Research context
 

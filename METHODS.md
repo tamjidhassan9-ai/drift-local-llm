@@ -55,6 +55,8 @@ The other contrasts compare the question after versus before the table, averaged
 
 `analyze.py` first computes each difference within an item, then averages across items and multiplies by 100 to report percentage points. It samples whole items with replacement 10,000 times using seed 741. The interval endpoints are the 250th and 9,750th ordered bootstrap means, counting from one. The intervals are exploratory and unadjusted for multiple comparisons. They quantify variation across synthetic items for this particular model, quantization and template. They exclude variation across training runs, prompts, model families and decoding strategies.
 
+The final table in the report pairs the two question placements for each item, table size and target position. Gains count pairs that move from incorrect to correct. Losses count the reverse. Subtracting losses from gains and dividing by the number of pairs gives the absolute change in accuracy for that condition. These descriptive counts help distinguish a stable result from offsetting changes.
+
 ## How to extend the study
 
 Use the same item seed to compare another inference configuration on matching tables. For a fresh validation set, choose a different seed and a new output directory before looking at responses. A useful follow-up would vary the distance between the question and the target independently of the distance between the target and the answer cue. The current design couples these distances with position.

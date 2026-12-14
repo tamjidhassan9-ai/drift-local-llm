@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="408" viewBox="0 0 940 408" role="img" aria-labelledby="title desc">
+<title id="title">Exact-match accuracy by target position</title>
+<desc id="desc">Paired horizontal bars compare a question before and after the table. Each bar is labeled with its percentage.</desc>
+<rect width="940" height="408" rx="14" fill="#f6f7f9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172b40">
+<text x="30" y="42" font-size="23" font-weight="bold">Can the model find the right letter?</text>
+<text x="31" y="69" font-size="15" fill="#465b70">Exact match · n = 24 per condition</text>
+<rect x="552" y="36" width="15" height="15" rx="3" fill="#2664b9"/>
+<text x="575" y="49" font-size="15">Question before</text>
+<rect x="736" y="36" width="15" height="15" rx="3" fill="#b54d1c"/>
+<text x="759" y="49" font-size="15">Question after</text>
+<rect x="20" y="91" width="442" height="297" rx="10" fill="white"/>
+<text x="36" y="122" font-size="18" font-weight="bold">5 rows</text>
+<path d="M108 143 V348" stroke="#dce3eb"/>
+<text x="108" y="369" text-anchor="middle" font-size="13" fill="#53677a">0%</text>
+<path d="M178 143 V348" stroke="#dce3eb"/>
+<text x="178" y="369" text-anchor="middle" font-size="13" fill="#53677a">25%</text>
+<path d="M248 143 V348" stroke="#dce3eb"/>
+<text x="248" y="369" text-anchor="middle" font-size="13" fill="#53677a">50%</text>
+<path d="M318 143 V348" stroke="#dce3eb"/>
+<text x="318" y="369" text-anchor="middle" font-size="13" fill="#53677a">75%</text>
+<path d="M388 143 V348" stroke="#dce3eb"/>
+<text x="388" y="369" text-anchor="middle" font-size="13" fill="#53677a">100%</text>
+<text x="36" y="178" font-size="15">First</text>
+<rect x="108" y="151" width="70.00" height="19" rx="3" fill="#2664b9"/>
+<text x="184.00" y="166" font-size="14" font-weight="bold">25.0%</text>
+<rect x="108" y="175" width="280.00" height="19" rx="3" fill="#b54d1c"/>
+<text x="394.00" y="190" font-size="14" font-weight="bold">100.0%</text>
+<text x="36" y="249" font-size="15">Middle</text>
+<rect x="108" y="222" width="280.00" height="19" rx="3" fill="#2664b9"/>
+<text x="394.00" y="237" font-size="14" font-weight="bold">100.0%</text>
+<rect x="108" y="246" width="186.67" height="19" rx="3" fill="#b54d1c"/>
+<text x="300.67" y="261" font-size="14" font-weight="bold">66.7%</text>
+<text x="36" y="320" font-size="15">Last</text>
+<rect x="108" y="293" width="280.00" height="19" rx="3" fill="#2664b9"/>
+<text x="394.00" y="308" font-size="14" font-weight="bold">100.0%</text>
+<rect x="108" y="317" width="280.00" height="19" rx="3" fill="#b54d1c"/>
+<text x="394.00" y="332" font-size="14" font-weight="bold">100.0%</text>
+<rect x="478" y="91" width="442" height="297" rx="10" fill="white"/>
+<text x="494" y="122" font-size="18" font-weight="bold">21 rows</text>
+<path d="M566 143 V348" stroke="#dce3eb"/>
+<text x="566" y="369" text-anchor="middle" font-size="13" fill="#53677a">0%</text>
+<path d="M636 143 V348" stroke="#dce3eb"/>
+<text x="636" y="369" text-anchor="middle" font-size="13" fill="#53677a">25%</text>
+<path d="M706 143 V348" stroke="#dce3eb"/>
+<text x="706" y="369" text-anchor="middle" font-size="13" fill="#53677a">50%</text>
+<path d="M776 143 V348" stroke="#dce3eb"/>
+<text x="776" y="369" text-anchor="middle" font-size="13" fill="#53677a">75%</text>
+<path d="M846 143 V348" stroke="#dce3eb"/>
+<text x="846" y="369" text-anchor="middle" font-size="13" fill="#53677a">100%</text>
+<text x="494" y="178" font-size="15">First</text>
+<rect x="566" y="151" width="116.67" height="19" rx="3" fill="#2664b9"/>
+<text x="688.67" y="166" font-size="14" font-weight="bold">41.7%</text>
+<rect x="566" y="175" width="280.00" height="19" rx="3" fill="#b54d1c"/>
+<text x="852.00" y="190" font-size="14" font-weight="bold">100.0%</text>
+<text x="494" y="249" font-size="15">Middle</text>
+<rect x="566" y="222" width="280.00" height="19" rx="3" fill="#2664b9"/>
+<text x="852.00" y="237" font-size="14" font-weight="bold">100.0%</text>
+<rect x="566" y="246" width="210.00" height="19" rx="3" fill="#b54d1c"/>
+<text x="782.00" y="261" font-size="14" font-weight="bold">75.0%</text>
+<text x="494" y="320" font-size="15">Last</text>
+<rect x="566" y="293" width="280.00" height="19" rx="3" fill="#2664b9"/>
+<text x="852.00" y="308" font-size="14" font-weight="bold">100.0%</text>
+<rect x="566" y="317" width="198.33" height="19" rx="3" fill="#b54d1c"/>
+<text x="770.33" y="332" font-size="14" font-weight="bold">70.8%</text>
+</g>
+</svg>

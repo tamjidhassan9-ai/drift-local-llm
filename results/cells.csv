@@ -1,0 +1,13 @@
+size,position,question,n,correct,distractor,absent,format,accuracy
+5,first,before,24,6,18,0,0,0.25
+5,first,after,24,24,0,0,0,1.0
+5,middle,before,24,24,0,0,0,1.0
+5,middle,after,24,16,8,0,0,0.666667
+5,last,before,24,24,0,0,0,1.0
+5,last,after,24,24,0,0,0,1.0
+21,first,before,24,10,14,0,0,0.416667
+21,first,after,24,24,0,0,0,1.0
+21,middle,before,24,24,0,0,0,1.0
+21,middle,after,24,18,5,0,1,0.75
+21,last,before,24,24,0,0,0,1.0
+21,last,after,24,17,3,0,4,0.708333

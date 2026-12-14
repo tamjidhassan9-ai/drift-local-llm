@@ -79,7 +79,42 @@ def summarize(cases, rows):
     return cells, effects
 
 
-def report(rows, cells, effects, meta):
+def pair_rows(rows):
+    """Keep each pair intact for both the transition table and offline explorer."""
+    matched = defaultdict(dict)
+    for row in rows:
+        pair = row["size"], row["position"], row["item"]
+        matched[pair][row["question"]] = row
+    labels = {(True, True): "Both correct", (False, True): "Gain",
+              (True, False): "Loss", (False, False): "Both wrong"}
+    pairs = []
+    for (size, position, item), records in sorted(matched.items()):
+        first = records["before"]
+        pair = {"size": size, "position": position, "item": item,
+                "answer": first["answer"], "key": first["key"]}
+        for order in ORDERS:
+            row = records[order]
+            pair[order] = {"prompt": row["prompt"], "raw": row["raw"],
+                           "correct": row["raw"].strip() == row["answer"]}
+        pair["outcome"] = labels[pair["before"]["correct"], pair["after"]["correct"]]
+        pairs.append(pair)
+    return pairs
+
+
+def order_changes(pairs):
+    transitions = defaultdict(Counter)
+    for pair in pairs:
+        transitions[pair["size"], pair["position"]][pair["outcome"]] += 1
+    return transitions
+
+
+def explorer(pairs):
+    template = Path(__file__).with_name("explorer.html").read_text(encoding="utf-8")
+    data = json.dumps(pairs, separators=(",", ":")).replace("<", "\\u003c")
+    return template.replace('type="application/json">[]', 'type="application/json">' + data)
+
+
+def report(rows, cells, effects, meta, pairs):
     totals = {k: sum(c[k] for c in cells) for k in ("correct", "distractor", "absent", "format")}
     lengths = sorted({row["prompt_tokens"] for row in rows})
     capped = sum(row["finish"] == "length" for row in rows)
@@ -112,6 +147,19 @@ def report(rows, cells, effects, meta):
         "", f"The model returned another row's letter {totals['distractor']} times, a letter absent from the table "
         f"{totals['absent']} times and a malformed answer {totals['format']} times. "
         f"{capped} responses reached the generation cap. All trials count toward accuracy.",
+        "", "## What changed when the question moved?", "",
+        "Each pair uses the same rows in the same order. A gain means an incorrect answer became correct "
+        "when the question moved from before the table to after it. A loss means the reverse.", "",
+        "| Rows | Target | Both correct | Gains | Losses | Both wrong |",
+        "|---:|---|---:|---:|---:|---:|",
+    ])
+    changes = order_changes(pairs)
+    for size, position in product(SIZES, POSITIONS):
+        c = changes[size, position]
+        lines.append(f"| {size} | {position} | {c['Both correct']} | {c['Gain']} | "
+                     f"{c['Loss']} | {c['Both wrong']} |")
+    lines.extend([
+        "", "Open `explorer.html` locally to inspect both prompts and responses for each pair.",
         "", "[Run settings](manifest.json) · [Raw predictions](predictions.jsonl) · "
         "[Cell counts](cells.csv) · [Contrasts](contrasts.csv)", "",
     ])
@@ -127,12 +175,14 @@ def analyze(directory):
     if len(cases) != len(rows):
         raise ValueError(f"Incomplete run ({len(rows)} of {len(cases)}). Resume collection before analysis.")
     cells, effects = summarize(cases, rows)
+    pairs = pair_rows(rows)
     for name, data in (("cells", cells), ("contrasts", effects)):
         with (directory / f"{name}.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=data[0].keys(), lineterminator="\n")
             writer.writeheader()
             writer.writerows(data)
-    for name, text in (("accuracy.svg", plot(cells)), ("report.md", report(rows, cells, effects, meta))):
+    for name, text in (("accuracy.svg", plot(cells)), ("explorer.html", explorer(pairs)),
+                       ("report.md", report(rows, cells, effects, meta, pairs))):
         (directory / name).write_text(text, encoding="utf-8", newline="\n")
     print(f"Validated {len(rows)} trials. Wrote {directory / 'report.md'}")
 

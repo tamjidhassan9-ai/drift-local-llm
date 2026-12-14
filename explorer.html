@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Drift · Paired responses</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #172b40; background: #f4f6f8 }
+    main { max-width: 1040px; margin: auto; padding: 40px 24px }
+    h1 { font-size: clamp(26px,4vw,40px); letter-spacing: -.045em; margin: 8px 0 }
+    p { margin: 4px 0; color: #475d73 }
+    header { margin-bottom: 28px }
+    strong { color: #1959a7; font-size: 13px; letter-spacing: .12em }
+    nav, .filters, .pager { display: flex; flex-wrap: wrap; gap: 12px; align-items: end }
+    nav { justify-content: space-between; margin: 28px 0 20px }
+    label { color: #415970; font-size: 13px; font-weight: 600 }
+    button, select { display: block; margin-top: 5px; font: 15px system-ui; background: white; color: #172b40; height: 42px; padding: 0 12px; border: 1px solid #bac9d6; border-radius: 7px; cursor: pointer }
+    select { min-width: 112px }
+    button:enabled:hover { border-color: #2664b9; color: #1959a7 }
+    button:disabled { opacity: .5; cursor: default }
+    .pager { align-items: center }
+    output { font-size: 14px; font-variant-numeric: tabular-nums }
+    .summary { font-weight: 600; font-size: 16px; margin-bottom: 10px }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+    section { background: white; padding: 20px; border-radius: 10px; border: 1px solid #d8e1eb; border-top: 4px solid #2664b9 }
+    section + section { border-top-color: #b54d1c }
+    h2 { margin: 0 0 10px; font-size: 18px }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 16px 0 0; padding: 14px; background: #f5f7f9; border-radius: 6px; font: 14px/1.55 Consolas, monospace }
+    code { font: 15px/1.5 Consolas, monospace; overflow-wrap: anywhere }
+    .right { color: #006549 }
+    .wrong { color: #a13e1c }
+    mark { color: inherit; background: #ffedac; border-radius: 3px }
+    footer { margin-top: 14px; color: #475d73; font-size: 14px }
+    @media(max-width: 680px) { main { padding: 20px 14px } .cards { grid-template-columns: 1fr } select { min-width: 90px } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <strong>DRIFT / QWEN2.5-0.5B</strong>
+      <h1>What changed when the question moved?</h1>
+      <p>Compare two responses to the same table. A gain means the model got the answer right only when the question came last. A loss means the reverse.</p>
+    </header>
+    <nav aria-label="Explore matched trials">
+      <div class="filters">
+        <label>Rows<select id="size"><option value="">All</option><option>5</option><option>21</option></select></label>
+        <label>Target<select id="position"><option value="">All</option><option value="first">First</option><option value="middle">Middle</option><option value="last">Last</option></select></label>
+        <label>Outcome<select id="outcome"><option value="">All pairs</option><option>Gain</option><option>Loss</option><option>Both correct</option><option>Both wrong</option></select></label>
+      </div>
+      <div class="pager">
+        <button id="prev">Previous</button><output id="count"></output><button id="next">Next</button>
+      </div>
+    </nav>
+    <div class="summary" aria-live="polite" id="label">Generate this view with python analyze.py and open the resulting explorer.html in your run directory.</div>
+    <div class="cards" id="cards"></div>
+    <footer>The highlighted row is the answer key. Highlighting appears only in this view. Quotation marks around responses show where the raw text begins and ends.</footer>
+  </main>
+  <script id="data" type="application/json">[]</script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const pairs = JSON.parse($('data').textContent);
+    let matches = pairs, index = 0;
+
+    function element(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function card(pair, order) {
+      const response = pair[order];
+      const panel = document.createElement('section');
+      const prediction = element('code', JSON.stringify(response.raw));
+      const result = element('b', response.correct ? '  Correct' : '  Incorrect', response.correct ? 'right' : 'wrong');
+      const prompt = document.createElement('pre');
+      response.prompt.split('\n').forEach((line, n) => {
+        if (n) prompt.append('\n');
+        prompt.append(line === `${pair.key} = ${pair.answer}` ? element('mark', line) : line);
+      });
+      panel.append(element('h2', `Question ${order} the table`), prediction, result, prompt);
+      return panel;
+    }
+
+    function render() {
+      const pair = matches[index];
+      $('prev').disabled = index === 0;
+      $('next').disabled = index + 1 >= matches.length;
+      $('count').textContent = pair ? `${index + 1} of ${matches.length}` : '0 pairs';
+      $('cards').replaceChildren();
+      if (!pair) {
+        $('label').textContent = 'No pairs match these filters. Try a different outcome.';
+        return;
+      }
+      $('label').textContent = `Item ${pair.item} · ${pair.size} rows · ${pair.position} target · ID ${pair.key} = ${pair.answer} · ${pair.outcome}`;
+      $('cards').append(card(pair, 'before'), card(pair, 'after'));
+    }
+
+    const filters = ['size', 'position', 'outcome'];
+    for (const id of filters) $(id).onchange = () => {
+      matches = pairs.filter(pair => filters.every(k => !$(k).value || String(pair[k]) === $(k).value));
+      index = 0;
+      render();
+    };
+    $('prev').onclick = () => { index--; render(); };
+    $('next').onclick = () => { index++; render(); };
+    if (pairs.length) render();
+  </script>
+</body>
+</html>

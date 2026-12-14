@@ -1,0 +1,47 @@
+{
+  "design": "drift-v1",
+  "seed": 2026,
+  "items": 24,
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "llama_cpp": "b13171",
+  "flags": [
+    "--offline",
+    "--no-ui",
+    "--no-agent",
+    "--cors-origins",
+    "localhost",
+    "--no-cache-prompt",
+    "--cache-ram",
+    "0",
+    "--parallel",
+    "1",
+    "--device",
+    "none",
+    "--ctx-size",
+    "512",
+    "--batch-size",
+    "256",
+    "--ubatch-size",
+    "128",
+    "--no-context-shift",
+    "--verbosity",
+    "2"
+  ],
+  "threads": 4,
+  "generation": {
+    "temperature": 0,
+    "seed": 17,
+    "max_tokens": 8,
+    "cache_prompt": false
+  },
+  "python": "3.12.10",
+  "platform": "Windows",
+  "architecture": "AMD64",
+  "source_sha256": {
+    "design.py": "6809d4122763d75c093567e1b826efeb1f9844a78e9a35cd4cdd3294bdfb00f1",
+    "engine.py": "7a28dd4096ceca9da77337fb77af4cc84f54436ef48cfb8a4ad8b6ecf1d2399e",
+    "run.py": "17ea904c54d53d868f270ae0c74feb7072d9df4ef8cfdbcdc39324663ea9a2fa"
+  }
+}

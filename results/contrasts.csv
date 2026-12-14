@@ -1,0 +1,6 @@
+contrast,estimate_pp,low_pp,high_pp
+"Edges minus middle, 21 rows",-9.375,-19.7917,1.0417
+"Edges minus middle, 5 rows",-2.0833,-11.4583,7.2917
+"Question after minus before, 21 rows",1.3889,-6.9444,9.7222
+"Question after minus before, 5 rows",13.8889,5.5556,20.8333
+5 rows minus 21 rows,0.6944,-5.5556,6.9444
